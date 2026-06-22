@@ -7,29 +7,14 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
-      background: #f5f4f0;
-      min-height: 100vh;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      padding: 2rem 1rem;
-      color: #1a1a1a;
+      background: #f5f4f0; min-height: 100vh;
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 2rem 1rem; color: #1a1a1a;
     }
-
-    .card {
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 2rem;
-      width: 100%;
-      max-width: 440px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-    }
-
+    .card { background: #fff; border-radius: 16px; padding: 2rem; width: 100%; max-width: 440px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
     h1 { font-size: 17px; font-weight: 600; margin-bottom: 1.75rem; color: #1a1a1a; }
-
     .field { margin-bottom: 1.25rem; }
     .field-label { font-size: 13px; color: #666; margin-bottom: 6px; display: block; }
     .required { color: #e04040; margin-left: 2px; }
@@ -38,31 +23,29 @@
     .yen { font-size: 17px; color: #999; flex-shrink: 0; }
     .unit { font-size: 13px; color: #999; }
     .error-msg { font-size: 12px; color: #e04040; margin-top: 5px; min-height: 16px; display: block; }
-
     input[type="number"] {
-      font-size: 17px; font-family: inherit;
-      padding: 8px 10px;
+      font-size: 17px; font-family: inherit; padding: 8px 10px;
       border: 1px solid #ddd; border-radius: 8px;
-      outline: none; color: #1a1a1a; background: #fafafa;
-      transition: border-color 0.15s;
+      outline: none; color: #1a1a1a; background: #fafafa; transition: border-color 0.15s;
     }
     input[type="number"]:focus { border-color: #555; background: #fff; }
     input[type="number"].input-error { border-color: #e04040; background: #fff8f8; }
-
-    /* 料金入力：矢印非表示 */
     .no-spinner::-webkit-outer-spin-button,
     .no-spinner::-webkit-inner-spin-button { -webkit-appearance: none; }
     .no-spinner { -moz-appearance: textfield; }
-
-    .divider { border: none; border-top: 1px solid #eee; margin: 1.5rem 0; }
-
-    .total-row {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 12px; gap: 12px;
+    .radio-group { display: flex; gap: 10px; margin-bottom: 1.5rem; }
+    .radio-label {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 14px; cursor: pointer; padding: 7px 14px;
+      border: 1px solid #ddd; border-radius: 8px; color: #666;
+      transition: all 0.15s; user-select: none;
     }
+    .radio-label input { display: none; }
+    .radio-label.selected { border-color: #2a5fd4; background: #e8f0fe; color: #2a5fd4; font-weight: 500; }
+    .divider { border: none; border-top: 1px solid #eee; margin: 1.5rem 0; }
+    .total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 12px; }
     .total-label { font-size: 13px; color: #888; white-space: nowrap; }
     .total-label span { font-weight: 500; color: #1a1a1a; }
-
     .copy-btn {
       display: flex; align-items: center; gap: 6px; justify-content: center;
       padding: 7px 14px; font-size: 13px; font-weight: 500; font-family: inherit;
@@ -71,41 +54,23 @@
     }
     .copy-btn:hover { background: #f5f4f0; }
     .copy-btn.copied { color: #1e7e34; border-color: #a8d5b5; }
-
-    .result-card {
-      border: 1px solid #eee; border-radius: 12px;
-      padding: 0.75rem 1rem; margin-bottom: 10px;
-    }
+    .result-card { border: 1px solid #eee; border-radius: 12px; padding: 0.75rem 1rem; margin-bottom: 10px; }
     .result-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .result-name { font-size: 13px; color: #666; }
     .result-price { font-size: 18px; font-weight: 600; color: #1a1a1a; }
-
-    .badge {
-      display: inline-block; font-size: 10px; font-weight: 600;
-      padding: 2px 6px; border-radius: 5px; margin-left: 6px; vertical-align: middle;
-    }
+    .badge { display: inline-block; font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 5px; margin-left: 6px; vertical-align: middle; }
+    .badge-gray  { background: #f0f0f0; color: #888; }
     .badge-blue  { background: #e8f0fe; color: #2a5fd4; }
     .badge-green { background: #e6f4ea; color: #1e7e34; }
-
-    .people-row {
-      display: flex; align-items: center; gap: 8px;
-      border-top: 1px solid #f0f0f0; padding-top: 8px;
-    }
+    .people-row { display: flex; align-items: center; gap: 8px; border-top: 1px solid #f0f0f0; padding-top: 8px; }
     .people-row label { font-size: 13px; color: #888; flex-shrink: 0; }
     .people-row input { width: 72px; font-size: 15px; }
     .col-label { font-size: 13px; color: #888; margin-left: auto; flex-shrink: 0; }
     .col-value { font-size: 15px; font-weight: 600; color: #1e7e34; white-space: nowrap; }
-
-    .summary-box {
-      background: #f5f4f0; border-radius: 12px;
-      padding: 1rem 1.25rem; margin-top: 4px;
-      display: flex; justify-content: space-between; align-items: center;
-    }
+    .summary-box { background: #f5f4f0; border-radius: 12px; padding: 1rem 1.25rem; margin-top: 4px; display: flex; justify-content: space-between; align-items: center; }
     .summary-box .label { font-size: 14px; color: #666; }
     .summary-box .value { font-size: 20px; font-weight: 700; color: #1e7e34; }
-
     #placeholder { text-align: center; font-size: 13px; color: #bbb; padding: 1.5rem 0 0.5rem; }
-
     @media (prefers-color-scheme: dark) {
       body { background: #1a1a1a; color: #f0f0f0; }
       .card { background: #252525; box-shadow: 0 1px 4px rgba(0,0,0,0.4); }
@@ -114,6 +79,8 @@
       input[type="number"] { background: #2e2e2e; border-color: #444; color: #f0f0f0; }
       input[type="number"]:focus { border-color: #aaa; background: #333; }
       input[type="number"].input-error { border-color: #e04040; background: #2e1e1e; }
+      .radio-label { border-color: #444; color: #aaa; background: #2e2e2e; }
+      .radio-label.selected { border-color: #4a7fd4; background: #1e2d54; color: #7aa6f5; }
       .divider { border-top-color: #333; }
       .total-label { color: #777; }
       .total-label span { color: #f0f0f0; }
@@ -129,6 +96,7 @@
       .summary-box { background: #2e2e2e; }
       .summary-box .label { color: #aaa; }
       .summary-box .value { color: #5fc47a; }
+      .badge-gray  { background: #333; color: #888; }
       .badge-blue  { background: #1e2d54; color: #7aa6f5; }
       .badge-green { background: #1a2e1e; color: #5fc47a; }
       .yen, .unit { color: #666; }
@@ -160,10 +128,21 @@
       <span class="error-msg" id="err-concept"></span>
     </div>
 
+    <div class="field">
+      <label class="field-label">法人クーポン</label>
+      <div class="radio-group">
+        <label class="radio-label selected" id="lbl-yes">
+          <input type="radio" name="hojin" value="yes" checked onchange="onRadio()" />✓ 使う
+        </label>
+        <label class="radio-label" id="lbl-no">
+          <input type="radio" name="hojin" value="no" onchange="onRadio()" />使わない
+        </label>
+      </div>
+    </div>
+
     <hr class="divider" />
 
     <div id="results" style="display:none;">
-
       <div class="total-row">
         <p class="total-label">料金合計：<span id="val-total"></span></p>
         <button class="copy-btn" id="copy-btn" onclick="copyText()">
@@ -171,45 +150,89 @@
         </button>
       </div>
 
-      <div class="result-card">
-        <div class="result-top">
-          <span class="result-name">法人クーポン<span class="badge badge-blue">30% オフ</span></span>
-          <span class="result-price" id="val-30"></span>
+      <!-- 法人あり -->
+      <div id="block-hojin">
+        <div class="result-card">
+          <div class="result-top">
+            <span class="result-name">法人クーポン<span class="badge badge-blue">30% オフ</span></span>
+            <span class="result-price" id="val-30"></span>
+          </div>
+          <div class="people-row">
+            <label for="ppl-30">人数</label>
+            <input type="number" id="ppl-30" placeholder="0" min="0" oninput="calcTotal()" />
+            <span class="unit">人</span>
+            <span class="col-label">集金</span>
+            <span class="col-value" id="col-30">—</span>
+          </div>
         </div>
-        <div class="people-row">
-          <label for="ppl-30">人数</label>
-          <input type="number" id="ppl-30" placeholder="0" min="0" oninput="calcTotal()" />
-          <span class="unit">人</span>
-          <span class="col-label">集金</span>
-          <span class="col-value" id="col-30">—</span>
+        <div class="result-card">
+          <div class="result-top">
+            <span class="result-name">法人＋個人30%オフ<span class="badge badge-green">60% オフ</span></span>
+            <span class="result-price" id="val-60"></span>
+          </div>
+          <div class="people-row">
+            <label for="ppl-60">人数</label>
+            <input type="number" id="ppl-60" placeholder="0" min="0" oninput="calcTotal()" />
+            <span class="unit">人</span>
+            <span class="col-label">集金</span>
+            <span class="col-value" id="col-60">—</span>
+          </div>
+        </div>
+        <div class="result-card">
+          <div class="result-top">
+            <span class="result-name">法人＋個人50%オフ<span class="badge badge-green">80% オフ</span></span>
+            <span class="result-price" id="val-80"></span>
+          </div>
+          <div class="people-row">
+            <label for="ppl-80">人数</label>
+            <input type="number" id="ppl-80" placeholder="0" min="0" oninput="calcTotal()" />
+            <span class="unit">人</span>
+            <span class="col-label">集金</span>
+            <span class="col-value" id="col-80">—</span>
+          </div>
         </div>
       </div>
 
-      <div class="result-card">
-        <div class="result-top">
-          <span class="result-name">法人＋個人30%オフ<span class="badge badge-green">60% オフ</span></span>
-          <span class="result-price" id="val-60"></span>
+      <!-- 法人なし -->
+      <div id="block-nohojin" style="display:none;">
+        <div class="result-card">
+          <div class="result-top">
+            <span class="result-name">通常料金<span class="badge badge-gray">割引なし</span></span>
+            <span class="result-price" id="val-100"></span>
+          </div>
+          <div class="people-row">
+            <label for="ppl-100">人数</label>
+            <input type="number" id="ppl-100" placeholder="0" min="0" oninput="calcTotal()" />
+            <span class="unit">人</span>
+            <span class="col-label">集金</span>
+            <span class="col-value" id="col-100">—</span>
+          </div>
         </div>
-        <div class="people-row">
-          <label for="ppl-60">人数</label>
-          <input type="number" id="ppl-60" placeholder="0" min="0" oninput="calcTotal()" />
-          <span class="unit">人</span>
-          <span class="col-label">集金</span>
-          <span class="col-value" id="col-60">—</span>
+        <div class="result-card">
+          <div class="result-top">
+            <span class="result-name">個人30%オフ<span class="badge badge-blue">30% オフ</span></span>
+            <span class="result-price" id="val-ind30"></span>
+          </div>
+          <div class="people-row">
+            <label for="ppl-ind30">人数</label>
+            <input type="number" id="ppl-ind30" placeholder="0" min="0" oninput="calcTotal()" />
+            <span class="unit">人</span>
+            <span class="col-label">集金</span>
+            <span class="col-value" id="col-ind30">—</span>
+          </div>
         </div>
-      </div>
-
-      <div class="result-card">
-        <div class="result-top">
-          <span class="result-name">法人＋個人50%オフ<span class="badge badge-green">80% オフ</span></span>
-          <span class="result-price" id="val-80"></span>
-        </div>
-        <div class="people-row">
-          <label for="ppl-80">人数</label>
-          <input type="number" id="ppl-80" placeholder="0" min="0" oninput="calcTotal()" />
-          <span class="unit">人</span>
-          <span class="col-label">集金</span>
-          <span class="col-value" id="col-80">—</span>
+        <div class="result-card">
+          <div class="result-top">
+            <span class="result-name">個人50%オフ<span class="badge badge-green">50% オフ</span></span>
+            <span class="result-price" id="val-ind50"></span>
+          </div>
+          <div class="people-row">
+            <label for="ppl-ind50">人数</label>
+            <input type="number" id="ppl-ind50" placeholder="0" min="0" oninput="calcTotal()" />
+            <span class="unit">人</span>
+            <span class="col-label">集金</span>
+            <span class="col-value" id="col-ind50">—</span>
+          </div>
         </div>
       </div>
 
@@ -228,12 +251,31 @@
     function ceilTen(n) { return Math.ceil(n / 10) * 10; }
     function fmt(n) { return n.toLocaleString('ja-JP') + '円'; }
 
-    let p30 = 0, p60 = 0, p80 = 0, totalBase = 0;
+    let totalBase=0, p30=0, p60=0, p80=0, p100=0, pInd30=0, pInd50=0;
+
+    function isHojin() {
+      return document.querySelector('input[name="hojin"]:checked').value === 'yes';
+    }
+
+    function onRadio() {
+      document.getElementById('lbl-yes').classList.toggle('selected', isHojin());
+      document.getElementById('lbl-no').classList.toggle('selected', !isHojin());
+      ['ppl-30','ppl-60','ppl-80','ppl-100','ppl-ind30','ppl-ind50'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      updateBlocks();
+      calcTotal();
+    }
+
+    function updateBlocks() {
+      document.getElementById('block-hojin').style.display   = isHojin() ? 'block' : 'none';
+      document.getElementById('block-nohojin').style.display = isHojin() ? 'none'  : 'block';
+    }
 
     function validateMain() {
       const input = document.getElementById('price-main');
-      const err = document.getElementById('err-main');
-      const val = input.value.trim();
+      const err   = document.getElementById('err-main');
+      const val   = input.value.trim();
       if (!val) { err.textContent = '通常料金を入力してください'; input.classList.add('input-error'); return false; }
       if (parseFloat(val) <= 0) { err.textContent = '0より大きい金額を入力してください'; input.classList.add('input-error'); return false; }
       err.textContent = ''; input.classList.remove('input-error'); return true;
@@ -241,8 +283,8 @@
 
     function validateConcept() {
       const input = document.getElementById('price-concept');
-      const err = document.getElementById('err-concept');
-      const val = input.value.trim();
+      const err   = document.getElementById('err-concept');
+      const val   = input.value.trim();
       if (val !== '' && parseFloat(val) < 0) { err.textContent = '0以上の金額を入力してください'; input.classList.add('input-error'); return false; }
       err.textContent = ''; input.classList.remove('input-error'); return true;
     }
@@ -250,7 +292,7 @@
     function onInput() {
       validateConcept();
       if (document.getElementById('price-main').value.trim() !== '') validateMain();
-      const mainRaw = parseFloat(document.getElementById('price-main').value);
+      const mainRaw    = parseFloat(document.getElementById('price-main').value);
       const conceptRaw = parseFloat(document.getElementById('price-concept').value) || 0;
       if (!mainRaw || mainRaw <= 0 || conceptRaw < 0) {
         document.getElementById('results').style.display = 'none';
@@ -258,28 +300,49 @@
         return;
       }
       totalBase = mainRaw + conceptRaw;
-      p30 = ceilTen(totalBase * 0.70);
-      p60 = ceilTen(totalBase * 0.40);
-      p80 = ceilTen(totalBase * 0.20);
+      p30    = ceilTen(totalBase * 0.70);
+      p60    = ceilTen(totalBase * 0.40);
+      p80    = ceilTen(totalBase * 0.20);
+      p100   = totalBase;
+      pInd30 = ceilTen(totalBase * 0.70);
+      pInd50 = ceilTen(totalBase * 0.50);
       document.getElementById('results').style.display = 'block';
       document.getElementById('placeholder').style.display = 'none';
-      document.getElementById('val-total').textContent = fmt(totalBase);
-      document.getElementById('val-30').textContent = fmt(p30);
-      document.getElementById('val-60').textContent = fmt(p60);
-      document.getElementById('val-80').textContent = fmt(p80);
+      document.getElementById('val-total').textContent   = fmt(totalBase);
+      document.getElementById('val-30').textContent      = fmt(p30);
+      document.getElementById('val-60').textContent      = fmt(p60);
+      document.getElementById('val-80').textContent      = fmt(p80);
+      document.getElementById('val-100').textContent     = fmt(p100);
+      document.getElementById('val-ind30').textContent   = fmt(pInd30);
+      document.getElementById('val-ind50').textContent   = fmt(pInd50);
+      updateBlocks();
       calcTotal();
     }
 
     function calcTotal() {
-      const n30 = parseInt(document.getElementById('ppl-30').value) || 0;
-      const n60 = parseInt(document.getElementById('ppl-60').value) || 0;
-      const n80 = parseInt(document.getElementById('ppl-80').value) || 0;
-      document.getElementById('col-30').textContent = n30 > 0 ? fmt(p30 * n30) : '—';
-      document.getElementById('col-60').textContent = n60 > 0 ? fmt(p60 * n60) : '—';
-      document.getElementById('col-80').textContent = n80 > 0 ? fmt(p80 * n80) : '—';
+      let grand = 0, anyEntered = false;
+      if (isHojin()) {
+        const n30 = parseInt(document.getElementById('ppl-30').value) || 0;
+        const n60 = parseInt(document.getElementById('ppl-60').value) || 0;
+        const n80 = parseInt(document.getElementById('ppl-80').value) || 0;
+        document.getElementById('col-30').textContent = n30 > 0 ? fmt(p30*n30) : '—';
+        document.getElementById('col-60').textContent = n60 > 0 ? fmt(p60*n60) : '—';
+        document.getElementById('col-80').textContent = n80 > 0 ? fmt(p80*n80) : '—';
+        grand = (p30*n30)+(p60*n60)+(p80*n80);
+        anyEntered = n30>0||n60>0||n80>0;
+      } else {
+        const n100   = parseInt(document.getElementById('ppl-100').value)   || 0;
+        const nInd30 = parseInt(document.getElementById('ppl-ind30').value) || 0;
+        const nInd50 = parseInt(document.getElementById('ppl-ind50').value) || 0;
+        document.getElementById('col-100').textContent   = n100   > 0 ? fmt(p100*n100)     : '—';
+        document.getElementById('col-ind30').textContent = nInd30 > 0 ? fmt(pInd30*nInd30) : '—';
+        document.getElementById('col-ind50').textContent = nInd50 > 0 ? fmt(pInd50*nInd50) : '—';
+        grand = (p100*n100)+(pInd30*nInd30)+(pInd50*nInd50);
+        anyEntered = n100>0||nInd30>0||nInd50>0;
+      }
       const summary = document.getElementById('summary-section');
-      if (n30 > 0 || n60 > 0 || n80 > 0) {
-        document.getElementById('col-total').textContent = fmt((p30 * n30) + (p60 * n60) + (p80 * n80));
+      if (anyEntered) {
+        document.getElementById('col-total').textContent = fmt(grand);
         summary.style.display = 'block';
       } else {
         summary.style.display = 'none';
@@ -287,12 +350,15 @@
     }
 
     function copyText() {
-      const text =
-        '■料金\n' +
-        '通常料金　' + fmt(totalBase) + '\n' +
-        '法人クーポン　' + fmt(p30) + '\n' +
-        '　＋個人30％オフ　' + fmt(p60) + '\n' +
-        '　＋個人50％オフ　' + fmt(p80);
+      let text = '■料金\n通常料金　' + fmt(totalBase) + '\n';
+      if (isHojin()) {
+        text += '法人クーポン　' + fmt(p30) + '\n';
+        text += '　＋個人30％オフ　' + fmt(p60) + '\n';
+        text += '　＋個人50％オフ　' + fmt(p80);
+      } else {
+        text += '個人30％オフ　' + fmt(pInd30) + '\n';
+        text += '個人50％オフ　' + fmt(pInd50);
+      }
       navigator.clipboard.writeText(text).then(() => {
         const btn = document.getElementById('copy-btn');
         btn.classList.add('copied');
